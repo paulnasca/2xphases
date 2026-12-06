@@ -130,8 +130,8 @@ def fft_file_and_process(input_filename,nchannel,size_adjust,unwrap_phases):
 
 def process_files(input_filename_list,options):
     info=compute_resulted_file_info(input_filename_list,options.extra_seconds)
-    print "Resulted samples: ",info.nsamples
-    print 
+    print("Resulted samples: ",info.nsamples)
+    print() 
     file_result_smp_list=[]
     
     for nchannel in range(info.nchannels):
@@ -140,7 +140,7 @@ def process_files(input_filename_list,options):
 
         #do FFT for input files
         for k,input_filename in enumerate(input_filename_list):
-            print "Processing (ch: {0}/{1}) file #{2}" .format(nchannel+1,info.nchannels,k+1)
+            print("Processing (ch: {0}/{1}) file #{2}" .format(nchannel+1,info.nchannels,k+1))
             file_freqs=fft_file_and_process(input_filename, nchannel,info.nsamples,options.unwrap_phases)
             file_freqs_list.append(file_freqs)
 
@@ -164,11 +164,11 @@ def process_files(input_filename_list,options):
 
 
         if options.keep_envelope:
-            print " - computing spectrum envelope"
+            print(" - computing spectrum envelope")
             one_hz_size=2.0*float(len(result_freqs_amp))/float(info.samplerate)
             result_freqs_envelope=ndimage.filters.maximum_filter1d(result_freqs_amp,size=int(one_hz_size))
             result_freqs_envelope[result_freqs_envelope<1e-6]=1e-6
-            print " - applying spectrum envelope"
+            print(" - applying spectrum envelope")
             result_freqs_amp/=result_freqs_envelope
             result_freqs_amp/=max(result_freqs_amp)+1e-6
             
@@ -222,7 +222,7 @@ def process_files(input_filename_list,options):
 
 
 
-print "by Nasca Octavian PAUL, Targu Mures, Romania\n"
+print("by Nasca Octavian PAUL, Targu Mures, Romania\n")
 parser = OptionParser(usage="usage: %prog [options] -o output_wav input1 [input2...]")
 parser.add_option("-a", "--amplitude_power", dest="amplitude_power",help="amplitude power (1.0 = no change)",type="float",default=1.0)
 parser.add_option("-p", "--phase_multiplier", dest="phase_multiplier",help="phase multiplier (1.0 = no change)",type="float",default=1.0)
@@ -234,14 +234,14 @@ parser.add_option("-o", "--output", dest="output",help="output WAV file",type="s
 (options, args) = parser.parse_args()
 
 if (len(args)<1) or (options.amplitude_power<0.0) or (options.output==""):
-    print "Error in command line parameters. Run this program with --help for help."
+    print("Error in command line parameters. Run this program with --help for help.")
     sys.exit(1)
 
 
 input_filename_list=args[:]
-print "Input files: "+", ".join(input_filename_list)
-print "Output file: "+options.output
-print
+print("Input files: "+", ".join(input_filename_list))
+print("Output file: "+options.output)
+print()
 
 #convert the input files, if necessary
 
@@ -268,7 +268,7 @@ process_files(input_filename_list,options)
 for tmp_filename in tmp_filename_list:
     os.remove(tmp_filename)
 
-print
+print()
 
 
 
