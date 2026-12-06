@@ -119,7 +119,7 @@ def process_audiofile(input_filename,output_filename,options,keep_envelope_mode)
 
     nchannels=0
 
-    fft_size=output_block_size_samples/2+1
+    fft_size=output_block_size_samples//2+1
 
     #read 16 bit wave files
     with contextlib.closing(wave.open(tmp_wav_filename,'rb')) as f:
@@ -198,7 +198,7 @@ def process_audiofile(input_filename,output_filename,options,keep_envelope_mode)
         sys.stdout.flush()
         multichannel_smps=[]
         for nchannel in range(nchannels): 
-            sum_freqs=np.zeros(output_block_size_samples/2+1,dtype=np.complex64)
+            sum_freqs=np.zeros(output_block_size_samples//2+1,dtype=np.complex64)
             for ((b1_k,b2_k),mul) in block_mix.items():
                 if options.limit_blocks>0:
                     if abs(b1_k-b2_k)>options.limit_blocks: 
@@ -212,7 +212,7 @@ def process_audiofile(input_filename,output_filename,options,keep_envelope_mode)
             smp=np.float32(np.fft.irfft(sum_freqs))
             cleanup_memory()
             if extra_output_samples>0:
-                extra=extra_output_samples/2
+                extra=extra_output_samples//2
                 smp=np.roll(smp,extra)
                 ramp_window(smp,extra)
                 #debug_write_wav(os.path.join("tmp/out_%d_%04d.wav" % (nchannel,k)),sample_rate,smp) 
