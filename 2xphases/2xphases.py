@@ -213,8 +213,7 @@ def process_files(input_filename_list,options):
     result_channels_smp=[]
     for file_result_smp in file_result_smp_list:
         smp=np.load(file_result_smp)
-        result_channels_smp.append(np.int16(32767.0*(smp/(smp.max()+1e-6))))
-
+        result_channels_smp.append(np.int16(32767.0*(smp/(np.abs(smp).max()+1e-6))))
     result_smp=np.dstack(result_channels_smp)[0]
 
     #save the output audio
